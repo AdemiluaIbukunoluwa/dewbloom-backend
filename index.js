@@ -1,11 +1,31 @@
+// switch to import syntax since its ES module
 import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
+dotenv.config()
+import productRouter from "./routes/product.routes.js";   
+
+const port = process.env.PORT || 3000;
 
 const app = express();
-const port = 3000;
 
-app.get("/", (req, res) => {
-  res.send("Hello World!");
-});
+
+app.use(cors())
+app.use(express.json())   
+
+app.use("/api/products", productRouter);
+
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => {
+    console.log("Connected to MongoDB: ", mongoose.connection.db.databaseName);
+
+  })
+  .catch((error) => {
+    console.error("Error connecting to MongoDB:", error);
+  });
+
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}/`);
