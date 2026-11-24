@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Aloe Vera",
+    "tags": ["dry skin", "irritation", "sunburn"],
+    "description": "A succulent whose clear leaf gel is widely used to hydrate and soothe skin.",
+    "key_compounds": ["polysaccharides", "vitamins C and E"],
+    "benefits": "Hydrates, calms redness and soothes sun-exposed skin.",
+    "precautions": "Rare allergic reactions. Patch-test first.",
+    "suitable_for": ["gel", "cleanser", "moisturiser", "mist", "toner", "serum", "mask"],
+    "avoid_with": []
+  },
+  {
+    "name": "Neem",
+    "tags": ["acne", "oily skin", "blemishes"],
+    "description": "A tree native to the Indian subcontinent; its leaves and seed oil are used in skincare.",
+    "key_compounds": ["azadirachtin", "nimbin", "fatty acids"],
+    "benefits": "Has antibacterial properties that help with breakouts and oily skin.",
+    "precautions": "Strong scent. Patch-test first.",
+    "suitable_for": ["cleanser", "mask", "treatment", "gel"],
+    "avoid_with": ["Shea Butter", "Lavender"]
+  },
+  {
+    "name": "Turmeric",
+    "tags": ["dull skin", "uneven tone", "acne marks"],
+    "description": "A bright yellow root used for its calming and brightening properties.",
+    "key_compounds": ["curcumin"],
+    "benefits": "Soothes skin and may improve the look of uneven tone.",
+    "precautions": "Can temporarily stain skin and fabric. Patch-test first.",
+    "suitable_for": ["mask", "serum", "cleanser"],
+    "avoid_with": []
+  },
+  {
+    "name": "Tea Tree",
+    "tags": ["acne", "oily skin", "blemishes"],
+    "description": "An essential oil from an Australian plant, common in spot treatments.",
+    "key_compounds": ["terpinen-4-ol"],
+    "benefits": "Antimicrobial action that helps with spots and breakouts.",
+    "precautions": "Must be diluted. Can irritate or sensitise skin.",
+    "suitable_for": ["cleanser", "treatment", "toner", "gel"],
+    "avoid_with": ["Shea Butter", "Sandalwood"]
+  },
+  {
+    "name": "Chamomile",
+    "tags": ["sensitive skin", "redness", "irritation"],
+    "description": "A daisy-like flower used in gentle, calming skincare.",
+    "key_compounds": ["bisabolol", "apigenin"],
+    "benefits": "Calms redness and soothes sensitive skin.",
+    "precautions": "May affect people allergic to ragweed or daisies.",
+    "suitable_for": ["toner", "mist", "moisturiser", "gel", "mask", "balm"],
+    "avoid_with": ["Witch Hazel"]
+  },
+  {
+    "name": "Calendula",
+    "tags": ["dry skin", "irritation", "minor cuts"],
+    "description": "Marigold petals, often infused in oils and balms.",
+    "key_compounds": ["flavonoids", "triterpenoids"],
+    "benefits": "Soothes dry, irritated skin and supports skin comfort.",
+    "precautions": "Possible allergy in people sensitive to daisy-family plants.",
+    "suitable_for": ["balm", "moisturiser", "mask"],
+    "avoid_with": []
+  },
+  {
+    "name": "Green Tea",
+    "tags": ["oily skin", "dullness", "environmental damage"],
+    "description": "Leaf extract rich in antioxidants, used in serums and moisturisers.",
+    "key_compounds": ["EGCG", "catechins"],
+    "benefits": "Antioxidant protection and a calming effect on skin.",
+    "precautions": "Generally well tolerated. Patch-test first.",
+    "suitable_for": ["serum", "moisturiser", "toner", "mist", "cleanser", "mask"],
+    "avoid_with": []
+  },
+  {
+    "name": "Lavender",
+    "tags": ["stress-prone skin", "irritation", "blemishes"],
+    "description": "A fragrant flower used as an essential oil or extract.",
+    "key_compounds": ["linalool", "linalyl acetate"],
+    "benefits": "Soothing and mildly antibacterial; adds a calming scent.",
+    "precautions": "Fragrance allergen for some. Dilute essential oil.",
+    "suitable_for": ["moisturiser", "balm", "mist", "mask"],
+    "avoid_with": ["Neem"]
+  },
+  {
+    "name": "Rose",
+    "tags": ["dryness", "dullness", "sensitive skin"],
+    "description": "Petals used as rose water or rose oil in toners and creams.",
+    "key_compounds": ["geraniol", "citronellol", "polyphenols"],
+    "benefits": "Hydrating and refreshing, with a gentle toning effect.",
+    "precautions": "Fragrance allergen for some people.",
+    "suitable_for": ["toner", "mist", "mask", "moisturiser", "cleanser"],
+    "avoid_with": []
+  },
+  {
+    "name": "Sandalwood",
+    "tags": ["dullness", "uneven tone", "blemishes"],
+    "description": "Wood powder or oil traditionally used in face masks.",
+    "key_compounds": ["alpha-santalol"],
+    "benefits": "Calming and traditionally used to even out the look of skin.",
+    "precautions": "Can be irritating in concentrated form. Patch-test first.",
+    "suitable_for": ["mask", "cleanser", "moisturiser"],
+    "avoid_with": ["Tea Tree"]
+  },
+  {
+    "name": "Licorice Root",
+    "tags": ["dark spots", "uneven tone", "redness"],
+    "description": "Root extract used in brightening and calming products.",
+    "key_compounds": ["glabridin", "glycyrrhizin"],
+    "benefits": "Helps fade the look of dark spots and calms redness.",
+    "precautions": "Generally gentle. Patch-test first.",
+    "suitable_for": ["serum", "moisturiser", "mask"],
+    "avoid_with": []
+  },
+  {
+    "name": "Witch Hazel",
+    "tags": ["oily skin", "large pores", "blemishes"],
+    "description": "A shrub extract used as an astringent toner.",
+    "key_compounds": ["tannins"],
+    "benefits": "Tightens the look of pores and reduces excess oil.",
+    "precautions": "Alcohol-based versions can dry or irritate skin.",
+    "suitable_for": ["toner", "treatment", "cleanser"],
+    "avoid_with": ["Chamomile", "Centella Asiatica"]
+  },
+  {
+    "name": "Centella Asiatica",
+    "tags": ["sensitive skin", "redness", "damaged barrier"],
+    "description": "Also called cica or tiger grass, popular in Korean skincare.",
+    "key_compounds": ["asiaticoside", "madecassoside"],
+    "benefits": "Soothes irritation and supports the skin barrier.",
+    "precautions": "Generally well tolerated. Patch-test first.",
+    "suitable_for": ["serum", "moisturiser", "toner", "balm", "mask"],
+    "avoid_with": ["Witch Hazel"]
+  },
+  {
+    "name": "Holy Basil (Tulsi)",
+    "tags": ["acne", "dullness", "oily skin"],
+    "description": "A sacred herb in Ayurveda, used in cleansers and masks.",
+    "key_compounds": ["eugenol", "ursolic acid"],
+    "benefits": "Antibacterial and antioxidant support for clearer-looking skin.",
+    "precautions": "Patch-test first.",
+    "suitable_for": ["cleanser", "mask", "toner"],
+    "avoid_with": []
+  },
+  {
+    "name": "Shea Butter",
+    "tags": ["dry skin", "rough skin", "damaged barrier"],
+    "description": "A rich fat from shea tree nuts used in creams and balms.",
+    "key_compounds": ["oleic acid", "stearic acid", "vitamin E"],
+    "benefits": "Deeply moisturises and softens dry or rough skin.",
+    "precautions": "Can feel heavy and may clog pores for some skin types.",
+    "suitable_for": ["balm", "moisturiser"],
+    "avoid_with": ["Neem", "Tea Tree"]
+  }
+]

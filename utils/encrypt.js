@@ -1,4 +1,4 @@
-const CryptoJS = require('crypto-js')
+import CryptoJS from 'crypto-js'
 
 const secretKey = process.env.SECRET_KEY;
 

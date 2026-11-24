@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Neem Clarifying Face Wash",
+    "description": "A gentle gel cleanser that helps keep oily, breakout-prone skin feeling fresh.",
+    "price": 12.99,
+    "stock": 40,
+    "image": "https://placehold.co/400x400?text=Neem+Face+Wash",
+    "link": "/products/neem-clarifying-face-wash",
+    "tags": ["acne", "oily skin", "blemishes"],
+    "type": "cleanser",
+    "ingredients": ["Neem", "Tea Tree", "Aloe Vera"]
+  },
+  {
+    "name": "Turmeric Glow Face Mask",
+    "description": "A brightening clay mask for dull skin and uneven tone.",
+    "price": 16.5,
+    "stock": 25,
+    "image": "https://placehold.co/400x400?text=Turmeric+Mask",
+    "link": "/products/turmeric-glow-face-mask",
+    "tags": ["dull skin", "uneven tone", "acne marks"],
+    "type": "mask",
+    "ingredients": ["Turmeric", "Sandalwood", "Licorice Root"]
+  },
+  {
+    "name": "Aloe Soothing Gel",
+    "description": "A light, cooling gel for dry, irritated or sun-exposed skin.",
+    "price": 9.99,
+    "stock": 60,
+    "image": "https://placehold.co/400x400?text=Aloe+Gel",
+    "link": "/products/aloe-soothing-gel",
+    "tags": ["dry skin", "irritation", "sunburn"],
+    "type": "gel",
+    "ingredients": ["Aloe Vera", "Chamomile"]
+  },
+  {
+    "name": "Tea Tree Spot Treatment",
+    "description": "A targeted treatment to help calm and clear individual blemishes.",
+    "price": 8.5,
+    "stock": 50,
+    "image": "https://placehold.co/400x400?text=Spot+Treatment",
+    "link": "/products/tea-tree-spot-treatment",
+    "tags": ["acne", "blemishes"],
+    "type": "treatment",
+    "ingredients": ["Tea Tree", "Witch Hazel"]
+  },
+  {
+    "name": "Chamomile Calming Toner",
+    "description": "An alcohol-free toner that soothes redness and refreshes sensitive skin.",
+    "price": 13.75,
+    "stock": 35,
+    "image": "https://placehold.co/400x400?text=Calming+Toner",
+    "link": "/products/chamomile-calming-toner",
+    "tags": ["sensitive skin", "redness", "irritation"],
+    "type": "toner",
+    "ingredients": ["Chamomile", "Rose", "Centella Asiatica"]
+  },
+  {
+    "name": "Rose Hydrating Mist",
+    "description": "A fine facial mist that refreshes and hydrates throughout the day.",
+    "price": 11.0,
+    "stock": 45,
+    "image": "https://placehold.co/400x400?text=Rose+Mist",
+    "link": "/products/rose-hydrating-mist",
+    "tags": ["dry skin", "dullness", "sensitive skin"],
+    "type": "mist",
+    "ingredients": ["Rose", "Aloe Vera"]
+  },
+  {
+    "name": "Calendula Repair Balm",
+    "description": "A rich balm for dry, rough or irritated patches.",
+    "price": 14.25,
+    "stock": 30,
+    "image": "https://placehold.co/400x400?text=Repair+Balm",
+    "link": "/products/calendula-repair-balm",
+    "tags": ["dry skin", "irritation", "damaged barrier"],
+    "type": "balm",
+    "ingredients": ["Calendula", "Shea Butter", "Lavender"]
+  },
+  {
+    "name": "Green Tea Oil-Control Moisturiser",
+    "description": "A lightweight daily moisturiser with antioxidant support for oily skin.",
+    "price": 18.99,
+    "stock": 38,
+    "image": "https://placehold.co/400x400?text=Green+Tea+Moisturiser",
+    "link": "/products/green-tea-oil-control-moisturiser",
+    "tags": ["oily skin", "dullness", "environmental damage"],
+    "type": "moisturiser",
+    "ingredients": ["Green Tea", "Centella Asiatica", "Aloe Vera"]
+  },
+  {
+    "name": "Licorice Brightening Serum",
+    "description": "A daily serum that targets dark spots and uneven tone.",
+    "price": 24.0,
+    "stock": 20,
+    "image": "https://placehold.co/400x400?text=Brightening+Serum",
+    "link": "/products/licorice-brightening-serum",
+    "tags": ["dark spots", "uneven tone", "redness"],
+    "type": "serum",
+    "ingredients": ["Licorice Root", "Turmeric", "Green Tea"]
+  },
+  {
+    "name": "Centella Barrier Cream",
+    "description": "A soothing cream that supports a stressed or damaged skin barrier.",
+    "price": 21.5,
+    "stock": 28,
+    "image": "https://placehold.co/400x400?text=Barrier+Cream",
+    "link": "/products/centella-barrier-cream",
+    "tags": ["sensitive skin", "redness", "damaged barrier"],
+    "type": "moisturiser",
+    "ingredients": ["Centella Asiatica", "Shea Butter", "Chamomile"]
+  },
+  {
+    "name": "Tulsi Purifying Cleanser",
+    "description": "A herbal cleanser inspired by Ayurvedic skincare for clearer-looking skin.",
+    "price": 12.5,
+    "stock": 42,
+    "image": "https://placehold.co/400x400?text=Tulsi+Cleanser",
+    "link": "/products/tulsi-purifying-cleanser",
+    "tags": ["acne", "dullness", "oily skin"],
+    "type": "cleanser",
+    "ingredients": ["Holy Basil (Tulsi)", "Neem", "Rose"]
+  },
+  {
+    "name": "Lavender Night Cream",
+    "description": "A calming overnight cream for tired, stress-prone skin.",
+    "price": 19.75,
+    "stock": 32,
+    "image": "https://placehold.co/400x400?text=Night+Cream",
+    "link": "/products/lavender-night-cream",
+    "tags": ["stress-prone skin", "dryness", "irritation"],
+    "type": "moisturiser",
+    "ingredients": ["Lavender", "Shea Butter", "Calendula"]
+  }
+]

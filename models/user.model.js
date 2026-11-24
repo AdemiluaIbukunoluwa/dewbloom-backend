@@ -1,4 +1,16 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+
+const cartItemSchema = new mongoose.Schema({    
+    product_id: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Product",
+        default: null
+    },
+    quantity: {
+        type: Number,
+        default: 1
+    }
+});
 
 const UserDataSchema = new mongoose.Schema({
     name: {
@@ -20,10 +32,14 @@ const UserDataSchema = new mongoose.Schema({
     delivery_address: {
         type: String,
         required: [true, "Please enter address"]
-    }       
+    },
+    cart: {
+        // a list of cart items
+        type: [cartItemSchema],
+    }        
 },     {
     timestamps: true
 });
 
 const User = mongoose.model("User", UserDataSchema);
-module.exports = User ;
+export default User;

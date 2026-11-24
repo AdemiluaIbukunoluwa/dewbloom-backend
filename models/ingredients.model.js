@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const IngredientSchema = new mongoose.Schema({
     name: {
@@ -8,10 +8,31 @@ const IngredientSchema = new mongoose.Schema({
     tags: {
         type: [String],
         required: [true, "Please enter ingredient tags"]
+    },
+    key_compounds: {
+        type: [String],
+        required: [true, "Please enter key compounds"]
+    },
+    benefits: {
+        type: [String],
+        required: [true, "Please enter benefits"]
+    },
+    precautions: {
+        type: [String],
+        required: [true, "Please enter precautions"]
+    },
+    avoid_with: {
+        type: [String],
+        required: [true, "Please enter ingredients to avoid with"]
+    },
+    suitable_for: {
+        type: [String],
+        required: [true, "Please enter suitable uses for this ingredient"]
     }
+
 }, {
     timestamps: true
 });
 
 const Ingredient = mongoose.model("Ingredient", IngredientSchema);
-module.exports = Ingredient;
+export default Ingredient;

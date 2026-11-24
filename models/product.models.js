@@ -17,7 +17,7 @@ const ProductSchema = new mongoose.Schema({
         type: Number,
         required: [true, "Please enter product stock"]
     },
-    image_link: {
+    image: {
         type: String,   
         required: [true, "Please enter product image"]
     },
