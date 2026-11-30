@@ -5,6 +5,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 dotenv.config()
 import productRouter from "./routes/product.routes.js";   
+import ingredientRouter from "./routes/ingredients.routes.js";
+import customProductRouter from "./routes/customProduct.routes.js";
 
 const port = process.env.PORT || 3000;
 
@@ -14,6 +16,10 @@ app.use(cors())
 app.use(express.json())   
 
 app.use("/api/products", productRouter);
+app.use("/api/ingredients", ingredientRouter);
+app.use("/api/custom", customProductRouter);
+
+
 
 mongoose
   .connect(process.env.MONGODB_URI)

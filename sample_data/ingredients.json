@@ -6,8 +6,10 @@
     "key_compounds": ["polysaccharides", "vitamins C and E"],
     "benefits": "Hydrates, calms redness and soothes sun-exposed skin.",
     "precautions": "Rare allergic reactions. Patch-test first.",
+    "role": ["base", "active"],
     "suitable_for": ["gel", "cleanser", "moisturiser", "mist", "toner", "serum", "mask"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 1.5
   },
   {
     "name": "Neem",
@@ -16,8 +18,10 @@
     "key_compounds": ["azadirachtin", "nimbin", "fatty acids"],
     "benefits": "Has antibacterial properties that help with breakouts and oily skin.",
     "precautions": "Strong scent. Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["cleanser", "mask", "treatment", "gel"],
-    "avoid_with": ["Shea Butter", "Lavender"]
+    "avoid_with": ["Shea Butter", "Lavender"],
+    "price": 2.0
   },
   {
     "name": "Turmeric",
@@ -26,8 +30,10 @@
     "key_compounds": ["curcumin"],
     "benefits": "Soothes skin and may improve the look of uneven tone.",
     "precautions": "Can temporarily stain skin and fabric. Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["mask", "serum", "cleanser"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 2.5
   },
   {
     "name": "Tea Tree",
@@ -36,8 +42,10 @@
     "key_compounds": ["terpinen-4-ol"],
     "benefits": "Antimicrobial action that helps with spots and breakouts.",
     "precautions": "Must be diluted. Can irritate or sensitise skin.",
+    "role": ["active"],
     "suitable_for": ["cleanser", "treatment", "toner", "gel"],
-    "avoid_with": ["Shea Butter", "Sandalwood"]
+    "avoid_with": ["Shea Butter", "Sandalwood"],
+    "price": 3.0
   },
   {
     "name": "Chamomile",
@@ -46,8 +54,10 @@
     "key_compounds": ["bisabolol", "apigenin"],
     "benefits": "Calms redness and soothes sensitive skin.",
     "precautions": "May affect people allergic to ragweed or daisies.",
+    "role": ["base", "active"],
     "suitable_for": ["toner", "mist", "moisturiser", "gel", "mask", "balm"],
-    "avoid_with": ["Witch Hazel"]
+    "avoid_with": ["Witch Hazel"],
+    "price": 2.0
   },
   {
     "name": "Calendula",
@@ -56,8 +66,10 @@
     "key_compounds": ["flavonoids", "triterpenoids"],
     "benefits": "Soothes dry, irritated skin and supports skin comfort.",
     "precautions": "Possible allergy in people sensitive to daisy-family plants.",
+    "role": ["active"],
     "suitable_for": ["balm", "moisturiser", "mask"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 2.5
   },
   {
     "name": "Green Tea",
@@ -66,8 +78,10 @@
     "key_compounds": ["EGCG", "catechins"],
     "benefits": "Antioxidant protection and a calming effect on skin.",
     "precautions": "Generally well tolerated. Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["serum", "moisturiser", "toner", "mist", "cleanser", "mask"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 3.0
   },
   {
     "name": "Lavender",
@@ -76,8 +90,10 @@
     "key_compounds": ["linalool", "linalyl acetate"],
     "benefits": "Soothing and mildly antibacterial; adds a calming scent.",
     "precautions": "Fragrance allergen for some. Dilute essential oil.",
+    "role": ["scent"],
     "suitable_for": ["moisturiser", "balm", "mist", "mask"],
-    "avoid_with": ["Neem"]
+    "avoid_with": ["Neem"],
+    "price": 2.5
   },
   {
     "name": "Rose",
@@ -86,8 +102,10 @@
     "key_compounds": ["geraniol", "citronellol", "polyphenols"],
     "benefits": "Hydrating and refreshing, with a gentle toning effect.",
     "precautions": "Fragrance allergen for some people.",
+    "role": ["base", "scent"],
     "suitable_for": ["toner", "mist", "mask", "moisturiser", "cleanser"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 3.0
   },
   {
     "name": "Sandalwood",
@@ -96,8 +114,10 @@
     "key_compounds": ["alpha-santalol"],
     "benefits": "Calming and traditionally used to even out the look of skin.",
     "precautions": "Can be irritating in concentrated form. Patch-test first.",
+    "role": ["scent", "active"],
     "suitable_for": ["mask", "cleanser", "moisturiser"],
-    "avoid_with": ["Tea Tree"]
+    "avoid_with": ["Tea Tree"],
+    "price": 4.0
   },
   {
     "name": "Licorice Root",
@@ -106,8 +126,10 @@
     "key_compounds": ["glabridin", "glycyrrhizin"],
     "benefits": "Helps fade the look of dark spots and calms redness.",
     "precautions": "Generally gentle. Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["serum", "moisturiser", "mask"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 3.5
   },
   {
     "name": "Witch Hazel",
@@ -116,8 +138,10 @@
     "key_compounds": ["tannins"],
     "benefits": "Tightens the look of pores and reduces excess oil.",
     "precautions": "Alcohol-based versions can dry or irritate skin.",
+    "role": ["base", "active"],
     "suitable_for": ["toner", "treatment", "cleanser"],
-    "avoid_with": ["Chamomile", "Centella Asiatica"]
+    "avoid_with": ["Chamomile", "Centella Asiatica"],
+    "price": 1.5
   },
   {
     "name": "Centella Asiatica",
@@ -126,8 +150,10 @@
     "key_compounds": ["asiaticoside", "madecassoside"],
     "benefits": "Soothes irritation and supports the skin barrier.",
     "precautions": "Generally well tolerated. Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["serum", "moisturiser", "toner", "balm", "mask"],
-    "avoid_with": ["Witch Hazel"]
+    "avoid_with": ["Witch Hazel"],
+    "price": 4.0
   },
   {
     "name": "Holy Basil (Tulsi)",
@@ -136,8 +162,10 @@
     "key_compounds": ["eugenol", "ursolic acid"],
     "benefits": "Antibacterial and antioxidant support for clearer-looking skin.",
     "precautions": "Patch-test first.",
+    "role": ["active"],
     "suitable_for": ["cleanser", "mask", "toner"],
-    "avoid_with": []
+    "avoid_with": [],
+    "price": 2.0
   },
   {
     "name": "Shea Butter",
@@ -146,7 +174,9 @@
     "key_compounds": ["oleic acid", "stearic acid", "vitamin E"],
     "benefits": "Deeply moisturises and softens dry or rough skin.",
     "precautions": "Can feel heavy and may clog pores for some skin types.",
+    "role": ["base"],
     "suitable_for": ["balm", "moisturiser"],
-    "avoid_with": ["Neem", "Tea Tree"]
+    "avoid_with": ["Neem", "Tea Tree"],
+    "price": 3.0
   }
 ]

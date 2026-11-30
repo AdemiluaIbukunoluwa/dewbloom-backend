@@ -21,6 +21,10 @@ const IngredientSchema = new mongoose.Schema({
         type: [String],
         required: [true, "Please enter precautions"]
     },
+    role: {
+        type: [String],
+        required: [true, "Please enter ingredient role"]
+    },
     avoid_with: {
         type: [String],
         required: [true, "Please enter ingredients to avoid with"]
@@ -28,6 +32,10 @@ const IngredientSchema = new mongoose.Schema({
     suitable_for: {
         type: [String],
         required: [true, "Please enter suitable uses for this ingredient"]
+    },
+    price: {
+        type: mongoose.Schema.Types.Decimal128,
+        default: 0.0
     }
 
 }, {
