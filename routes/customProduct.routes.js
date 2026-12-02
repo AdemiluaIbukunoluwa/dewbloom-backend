@@ -1,6 +1,5 @@
 import express from "express"
 const customProductrouter = express.Router();
-    calculateCustomProductPrice
 import { createCustomProduct, calculateCustomProductPrice } from "../services/customProduct.service.js";
 
 customProductrouter.post("/create", async (req, res) => {
