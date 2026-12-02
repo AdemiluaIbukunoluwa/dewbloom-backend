@@ -7,6 +7,8 @@ dotenv.config()
 import productRouter from "./routes/product.routes.js";   
 import ingredientRouter from "./routes/ingredients.routes.js";
 import customProductRouter from "./routes/customProduct.routes.js";
+import userRouter from "./routes/user.routes.js";
+import CartRouter from "./routes/cart.routes.js";
 
 const port = process.env.PORT || 3000;
 
@@ -18,6 +20,8 @@ app.use(express.json())
 app.use("/api/products", productRouter);
 app.use("/api/ingredients", ingredientRouter);
 app.use("/api/custom", customProductRouter);
+app.use("/api/auth", userRouter);
+app.use("/api/cart", CartRouter);
 
 
 

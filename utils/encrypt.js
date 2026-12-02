@@ -43,7 +43,7 @@ export const hashPassword = async (password) => {
 };
 
 export const verifyPassword = async (password, storedHash) => {
-    if (typeof storedHash !== "string") return false;
+    if (typeof password !== "string" || typeof storedHash !== "string") return false;
     const [saltB64, hashB64] = storedHash.split(":");
     if (!saltB64 || !hashB64) return false;
     const expected = Buffer.from(hashB64, "base64");

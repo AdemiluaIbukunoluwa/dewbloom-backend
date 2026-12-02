@@ -24,11 +24,22 @@ UserRouter.get("/getuser", requireAuth, async (req, res) => {
     }
 });
 
-UserRouter.get("/login", async (req, res) => {
+UserRouter.post("/login", async (req, res) => {
     try {
-        const { email, password } = req.query;
-        const user = await authenticateUser(email, password);
-        res.json({ user, token: signToken(user) });
+        const { email, password } = req.body;
+        const user = await authenticateUser({ email, password });
+        const { password: _, ...userWithoutPassword } = user.toObject();
+        res.json({ user: userWithoutPassword, token: signToken(user) });
+    } catch (error) {
+        res.status(error.statusCode ?? 500).json({ message: error.message });
+        console.error("Error logging in user:", error);     
+    }
+});
+
+UserRouter.get("/me", requireAuth, async (req, res) => {
+    try {
+        const user = await getUserById(req.user.id);
+        res.json(user);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -38,8 +49,10 @@ UserRouter.post("/signup", async (req, res) => {
     try {
         const user = await createUser(req.body);
         res.status(201).json(user);
+        console.log("User created:", user.name); 
     } catch (error) {
         res.status(500).json({ message: error.message });
+        console.log("Error creating user:", error);         
     }
 });
 

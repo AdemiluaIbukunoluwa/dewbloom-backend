@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 // sign a token with the id and role of the user, used for authentication and authorization
 export const signToken = (user) =>
-    jwt.sign({ id: user._id.toString(), role: user.role }, process.env.JWT_SECRET, { expiresIn: "1h" });
+    jwt.sign({ id: user._id.toString(), role: user.role }, process.env.AUTH_SECRET, { expiresIn: "1h" });
 
 // Rejects the request unless it carries a valid "Authorization: Bearer <token>" header.
 export const requireAuth = (req, res, next) => {
@@ -11,7 +11,7 @@ export const requireAuth = (req, res, next) => {
         return res.status(401).json({ message: "Please log in" });
     }
     try {
-        req.user = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = jwt.verify(token, process.env.AUTH_SECRET);
         next();
     } catch {
         res.status(401).json({ message: "Invalid or expired token" });
