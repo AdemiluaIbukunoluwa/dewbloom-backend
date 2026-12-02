@@ -20,11 +20,12 @@ export const createUser = async (userData) => {
 };
 
 export const getUserById = async (userId) => {
-    return User.findById(userId);
+    return User.findById(userId).select('-password');
 };
 
+
 export const getUserByEmail = async (email) => {
-    return User.findOne({ email });
+    return User.findOne({ email }).select('-password');
 };
 
 export const updateUser = async (userId, updateData) => {
@@ -34,6 +35,8 @@ export const updateUser = async (userId, updateData) => {
 export const deleteUser = async (userId) => {
     await User.findByIdAndDelete(userId);
 };
+
+
 
 export const authenticateUser = async (email, password) => {
     const user = await User.findOne({ email });
