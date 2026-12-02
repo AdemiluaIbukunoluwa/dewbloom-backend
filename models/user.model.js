@@ -57,7 +57,6 @@ const UserDataSchema = new mongoose.Schema({
     },
     delivery_address: {
         type: String,
-        required: [true, "Please enter address"],
         set: encryptField,
         get: decryptField
     },
