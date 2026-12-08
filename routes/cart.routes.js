@@ -1,62 +1,31 @@
 import express from "express";
 import { getUserCart, updateCartItem, addToCart, removeFromCart, clearCart } from "../services/cart.service.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const CartRouter = express.Router();
 
-CartRouter.get("/getusercart", async (req, res) => {
+CartRouter.use(requireAuth);
+
+const handle = (fn) => async (req, res) => {
     try {
-        const userId = req.query.userId;
-        const cart = await getUserCart(userId);
+        const cart = await fn(req);
         res.json(cart);
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(error.statusCode ?? 500).json({ message: error.message });
     }
-});
+};
 
+CartRouter.get("/getusercart", handle(req => getUserCart(req.user.id)));
 
-CartRouter.post("/addtocart", async (req, res) => {
-    try {
-        const userId = req.body.userId;
-        const item = req.body.item;
-        const cart = await addToCart(userId, item);
-        res.json(cart);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-});
+CartRouter.post("/add", handle(req => addToCart(req.user.id, req.body)));
 
-CartRouter.post("/removefromcart", async (req, res) => {
-    try {
-        const userId = req.body.userId;
-        const itemId = req.body.itemId;
-        const cart = await removeFromCart(userId, itemId);
-        res.json(cart);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-});
+// cartItemId is the cart line _id from getusercart, not the product _id
+CartRouter.post("/removefromcart", handle(req => removeFromCart(req.user.id, req.body.cartItemId)));
 
-CartRouter.put("/updatecartitem", async (req, res) => {
-    try {
-        const userId = req.body.userId;
-        const itemId = req.body.itemId;
-        const quantity = req.body.quantity;
-        const cart = await updateCartItem(userId, itemId, quantity);
-        res.json(cart);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-});
+// Sets the line's quantity to the value sent (does not add to it)
+CartRouter.put("/updatecartitem", handle(req => updateCartItem(req.user.id, req.body.cartItemId, req.body.quantity)));
 
-CartRouter.delete("/clearcart", async (req, res) => {
-    try {
-        const userId = req.body.userId;
-        const cart = await clearCart(userId);
-        res.json(cart);
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
-});
+CartRouter.delete("/clearcart", handle(req => clearCart(req.user.id)));
 
 
 export default CartRouter;

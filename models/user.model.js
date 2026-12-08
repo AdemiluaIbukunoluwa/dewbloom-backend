@@ -15,18 +15,19 @@ const decryptField = (value) => {
 };
 
 const cartItemSchema = new mongoose.Schema({    
-    productType: {
+    itemType: {
         type: String,   
         enum: ["Product", "CustomProduct"],
         required: true
     },
-    product_id: {
+    item: {
         type: mongoose.Schema.Types.ObjectId,
-        refPath: "productType",
-        default: null
+        refPath: "cart.itemType",
+        required: true
     },
     quantity: {
         type: Number,
+        min: 1,
         default: 1
     }
 });

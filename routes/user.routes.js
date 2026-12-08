@@ -4,7 +4,7 @@ import { requireAuth, signToken } from "../middleware/auth.middleware.js";
 
 const UserRouter = express.Router();
 
-// get user by id or email; access is restricted to the user themselves or admins
+
 UserRouter.get("/getuser", requireAuth, async (req, res) => {
     try {
         const userId = req.query.id;
@@ -18,7 +18,12 @@ UserRouter.get("/getuser", requireAuth, async (req, res) => {
         if (user && req.user.role !== "admin" && user._id.toString() !== req.user.id) {
             return res.status(403).json({ message: "You can only view your own account" });
         }
-        res.json(user);
+        res.json({ user:  {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            phone: user.phone
+         } });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -28,8 +33,11 @@ UserRouter.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
         const user = await authenticateUser({ email, password });
-        const { password: _, ...userWithoutPassword } = user.toObject();
-        res.json({ user: userWithoutPassword, token: signToken(user) });
+        res.json({ user: {
+            id: user._id,
+            name: user.name,
+            role: user.role
+        }, token: signToken(user) });
     } catch (error) {
         res.status(error.statusCode ?? 500).json({ message: error.message });
         console.error("Error logging in user:", error);     
@@ -39,7 +47,12 @@ UserRouter.post("/login", async (req, res) => {
 UserRouter.get("/me", requireAuth, async (req, res) => {
     try {
         const user = await getUserById(req.user.id);
-        res.json(user);
+        res.json({ user: {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            role: user.role
+        } });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
