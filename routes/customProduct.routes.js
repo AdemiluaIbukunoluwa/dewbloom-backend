@@ -1,14 +1,15 @@
 import express from "express"
 const customProductrouter = express.Router();
-    calculateCustomProductPrice
 import { createCustomProduct, calculateCustomProductPrice } from "../services/customProduct.service.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
-customProductrouter.post("/create", async (req, res) => {
+customProductrouter.post("/create", requireAuth, async (req, res) => {
     try {
-        const result = await createCustomProduct(req.body);
+        const result = await createCustomProduct({ ...req.body, user: req.user.id })
         res.status(201).json(result);
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        console.error(error);
+        res.status(error.message.startsWith("Invalid") ? 400 : 500).json({ error: error.message });
     }
 });
 
