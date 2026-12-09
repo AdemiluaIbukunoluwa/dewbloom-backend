@@ -31,6 +31,7 @@ const OrderSchema = new mongoose.Schema({
         validate: [(items) => items.length > 0, "An order needs at least one item"]
     },
     total: { type: Number, required: true, min: 0 }, // sum of price x quantity
+    stripeSessionId: { type: String, unique: true, sparse: true }, // makes order creation idempotent
     status: {
         type: String,
         enum: ["processing", "shipped", "delivered", "cancelled"],

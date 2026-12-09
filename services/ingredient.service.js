@@ -16,3 +16,16 @@ export async function getIngredientPrice(_id) {
         console.error(error);
     }
 }
+
+
+export async function getIngredientInfo(id) {      
+    try {
+        const ingredient = await Ingredient.findById(id);
+        if (!ingredient) {
+            console.error(`Attempt to access ingredient with invalid id ${id}`);
+        }
+        return ingredient || null;
+    } catch (error) {
+        console.error(error);
+    }
+}
