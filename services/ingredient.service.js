@@ -2,6 +2,18 @@ import Ingredient from "../models/ingredients.model.js";
 
 export async function getIngredientsByRole(type, role) {
     try {
+        if (type === "all") {
+            return await Ingredient.find({"role": role})
+        }
+        if (type === "none") {
+            return await Ingredient.find({"role": role, "suitable_for": {$exists: false}})
+        }
+        if(role === "all") {
+            return await Ingredient.find({"suitable_for": type})
+        }
+        if(role === "none") {
+            return await Ingredient.find({"suitable_for": type, "role": {$exists: false}})
+        }
         return await Ingredient.find({"suitable_for": type, "role": role })
     } catch (error) {
         console.error(error);

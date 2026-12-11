@@ -1,4 +1,4 @@
-import Product from '../models/product.models.js'
+import Product from '../models/product.model.js'
 
 export async function getAllProducts() {
     try {
@@ -28,5 +28,25 @@ export const BUILDER_STEPS = {
 export async function getProductTypes() {
     const PRODUCT_TYPES = await Product.distinct('type')
     return PRODUCT_TYPES
+}
+
+export async function getProductStock() {
+    return await Product.find({}, "_id name stock").sort({ name: 1 });
+}
+
+export async function updateProductStock(productId, stock) {
+    if (!Number.isInteger(stock) || stock < 0) {
+        throw new Error("Stock must be a whole number greater than or equal to 0");
+    }
+
+    const product = await Product.findByIdAndUpdate(
+        productId,
+        { $set: { stock } },
+        { new: true, runValidators: true, projection: "_id name stock" }
+    );
+    if (!product) {
+        throw new Error("Product not found");
+    }
+    return product;
 }
 

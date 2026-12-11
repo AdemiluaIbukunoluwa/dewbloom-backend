@@ -1,5 +1,6 @@
 import express from "express";
-import { getAllProducts, getProductTypes } from "../services/product.service.js";
+import { getAllProducts, getProductTypes, getProductStock, updateProductStock } from "../services/product.service.js";
+import { requireAuth, isAdmin } from "../middleware/auth.middleware.js";
 
 const productRouter = express.Router();
 
@@ -29,6 +30,23 @@ productRouter.get("/builder-steps", async (req, res) => {
         res.send(BUILDER_STEPS);
     } catch (error) {
         res.status(500).send({ error: error.message });
+    }
+});
+
+productRouter.get("/admin/stock", requireAuth, isAdmin, async (req, res) => {
+    try {
+        res.json(await getProductStock());
+    } catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+});
+
+productRouter.patch("/admin/:productId/stock", requireAuth, isAdmin, async (req, res) => {
+    try {
+        res.json(await updateProductStock(req.params.productId, req.body.stock));
+    } catch (error) {
+        const status = error.message === "Product not found" ? 404 : 400;
+        res.status(status).json({ message: error.message });
     }
 });
 

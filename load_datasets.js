@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import Ingredient from "./models/ingredients.model.js";
 import ingredientsData from "./sample_data/ingredients.json" with { type: "json" };
-import Product from "./models/product.models.js";
+import Product from "./models/product.model.js";
 import productsData from "./sample_data/products.json" with { type: "json" };
 import dotenv from "dotenv";
 dotenv.config();
