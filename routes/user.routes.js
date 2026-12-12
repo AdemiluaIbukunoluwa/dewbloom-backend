@@ -17,6 +17,7 @@ const publicUser = (user, includeRole = false) => ({
     name: user.name,
     email: user.email,
     ...(user.phone !== undefined ? { phone: user.phone } : {}),
+    delivery_address: user.delivery_address,
     ...(includeRole ? { role: user.role } : {})
 });
 
@@ -72,7 +73,8 @@ UserRouter.post("/login", async (req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                role: user.role
+                role: user.role,
+                delivery_address: user.delivery_address
             },
             token: signToken(user)
         });
