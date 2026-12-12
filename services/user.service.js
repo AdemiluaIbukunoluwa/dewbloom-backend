@@ -33,28 +33,16 @@ export const updateUser = async (userId, updateData) => {
 };
 
 export const deleteUser = async (userId) => {
-    await User.findByIdAndDelete(userId);
+    return User.findByIdAndDelete(userId);
 };
 
 
 
 export const authenticateUser = async (payload) => {
-    try {
-        const { email, password } = payload;
-        const user = await User.findOne({ email });
-        if (!user || !(await user.comparePassword(password))) {
-            // debug
-            if(!user) console.error("User not found for email:", email);
-            else console.error("Incorrect password for email:", email);
-            // end debug
-            throw new UserServiceError("Invalid email or password", 401);
-        }
-        return user;
-    } catch (error) {
-        if (error instanceof UserServiceError) {
-            console.error("Authentication error:", error);
-            throw error;
-        }
+    const { email, password } = payload;
+    const user = await User.findOne({ email });
+    if (!user || !(await user.comparePassword(password))) {
         throw new UserServiceError("Invalid email or password", 401);
     }
+    return user;
 };

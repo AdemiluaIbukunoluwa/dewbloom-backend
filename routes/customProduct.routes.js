@@ -8,8 +8,12 @@ customProductrouter.post("/create", requireAuth, async (req, res) => {
         const result = await createCustomProduct({ ...req.body, user: req.user.id })
         res.status(201).json(result);
     } catch (error) {
-        console.error(error);
-        res.status(error.message.startsWith("Invalid") ? 400 : 500).json({ error: error.message });
+        const statusCode = error.statusCode
+            ?? (error.name === "ValidationError" || error.name === "CastError" ? 400 : 500);
+        if (statusCode >= 500) console.error(error);
+        res.status(statusCode).json({
+            error: statusCode >= 500 ? "Internal server error" : error.message
+        });
     }
 });
 
@@ -18,7 +22,11 @@ customProductrouter.post("/calculate-price", async (req, res) => {
         const price = await calculateCustomProductPrice(req.body);
         res.status(200).json({ price });
     } catch (error) {
-        res.status(500).json({ error: error.message });
+        const statusCode = error.statusCode ?? 500;
+        if (statusCode >= 500) console.error(error);
+        res.status(statusCode).json({
+            error: statusCode >= 500 ? "Internal server error" : error.message
+        });
     }
 });
 

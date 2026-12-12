@@ -1,37 +1,33 @@
-import Order from '../models/orders.model.js'
-import User from '../models/user.model.js'
+import Order from "../models/orders.model.js";
+import User from "../models/user.model.js";
 
+export class OrderServiceError extends Error {
+    constructor(message, statusCode) {
+        super(message);
+        this.name = "OrderServiceError";
+        this.statusCode = statusCode;
+    }
+}
 
 export const getUserOrders = async (userId) => {
-    try {
-        const user = await User.findById(userId);
-        if (user && user.role === 'admin') {
-            return await Order.find();
-        }
-        return await Order.find({ user: userId });
-    } catch (error) {
-        throw new Error(`Error fetching orders for user ${userId}: ${error.message}`);
-    }
-};      
-
+    const user = await User.findById(userId);
+    if (!user) throw new OrderServiceError("User not found", 404);
+    if (user.role === "admin") return Order.find();
+    return Order.find({ user: userId });
+};
 
 export const updateOrderStatus = async (userId, orderId, newStatus) => {
-    try {
-        const user = await User.findById(userId);
-        if (!user || user.role !== 'admin') {
-            throw new Error('Unauthorized: Only admins can update order status');
-        }
-        newStatus = newStatus.toLowerCase();
-        if (!['processing', 'shipped', 'delivered', 'cancelled'].includes(newStatus)) {
-            throw new Error('Invalid status value');
-        }
-        const order = await Order.findById(orderId);
-        if (!order) {
-            throw new Error('Order not found');
-        }
-        order.status = newStatus;
-        return await order.save();
-    } catch (error) {
-        throw new Error(`Error updating order status: ${error.message}`);
+    const user = await User.findById(userId);
+    if (!user || user.role !== "admin") {
+        throw new OrderServiceError("Admins only", 403);
     }
+    if (typeof newStatus !== "string"
+        || !["processing", "shipped", "delivered", "cancelled"].includes(newStatus.toLowerCase())) {
+        throw new OrderServiceError("Invalid status value", 400);
+    }
+
+    const order = await Order.findById(orderId);
+    if (!order) throw new OrderServiceError("Order not found", 404);
+    order.status = newStatus.toLowerCase();
+    return order.save();
 };

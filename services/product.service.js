@@ -1,12 +1,15 @@
 import Product from '../models/product.model.js'
 
-export async function getAllProducts() {
-    try {
-        return await Product.find()
-    } catch (error) {
-        console.error(error)
+export class ProductServiceError extends Error {
+    constructor(message, statusCode) {
+        super(message);
+        this.name = "ProductServiceError";
+        this.statusCode = statusCode;
     }
-    
+}
+
+export async function getAllProducts() {
+    return Product.find();
 }
 export const BUILDER_STEPS = {
   moisturiser: [
@@ -36,7 +39,7 @@ export async function getProductStock() {
 
 export async function updateProductStock(productId, stock) {
     if (!Number.isInteger(stock) || stock < 0) {
-        throw new Error("Stock must be a whole number greater than or equal to 0");
+        throw new ProductServiceError("Stock must be a whole number greater than or equal to 0", 400);
     }
 
     const product = await Product.findByIdAndUpdate(
@@ -45,7 +48,7 @@ export async function updateProductStock(productId, stock) {
         { new: true, runValidators: true, projection: "_id name stock" }
     );
     if (!product) {
-        throw new Error("Product not found");
+        throw new ProductServiceError("Product not found", 404);
     }
     return product;
 }

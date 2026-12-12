@@ -10,8 +10,12 @@ const handle = (fn) => async (req, res) => {
     try {
         res.json(await fn(req));
     } catch (error) {
-        console.error(error);
-        res.status(error.statusCode ?? 500).json({ message: error.message });
+        const statusCode = error.statusCode
+            ?? (error.name === "CastError" ? 400 : 500);
+        if (statusCode >= 500) console.error(error);
+        res.status(statusCode).json({
+            message: statusCode >= 500 ? "Internal server error" : error.message
+        });
     }
 };
 

@@ -67,7 +67,7 @@ export const createCheckoutSession = async (userId) => {
 };
 
 // Once Stripe says the session is paid: create the order, reduce stock (Products only), clear the cart.
-// Safe to call repeatedly: an order is only created once per Stripe session.
+// an order is only created once per Stripe session.
 export const getSessionStatus = async (userId, sessionId) => {
     const session = await getStripe().checkout.sessions.retrieve(sessionId);
     if (session.metadata?.userId !== userId) throw new CheckoutError("Session not found", 404);
