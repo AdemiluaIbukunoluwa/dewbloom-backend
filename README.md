@@ -17,6 +17,8 @@ PORT=3000
 
 `MONGODB_URI`, `AUTH_SECRET`, and `SECRET_KEY` are required for normal application use. Stripe checkout also requires `STRIPE_SECRET_KEY`; `FRONTEND_URL` and `PORT` are optional. Keep `.env` private and do not commit real secrets.
 
+The local server starts listening only after MongoDB connects. Database-backed API routes also await a shared cached connection, including when served through Vercel. If the connection fails, those routes return `503` instead of running queries against a disconnected database. The basic health endpoint remains available independently.
+
 ```powershell
 npm install
 npm start

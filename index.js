@@ -1,21 +1,9 @@
-import mongoose from "mongoose";
 import dotenv from "dotenv";
-import app from "./app.js";
+import { startServer } from "./server.js";
 
 dotenv.config();
-const port = process.env.PORT || 3000;
 
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log("Connected to MongoDB: ", mongoose.connection.db.databaseName);
-
-  })
-  .catch((error) => {
-    console.error("Error connecting to MongoDB:", error);
-  });
-
-
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}/`);
+startServer().catch(error => {
+    console.error("Unable to start server because MongoDB connection failed:", error);
+    process.exitCode = 1;
 });
