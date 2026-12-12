@@ -200,6 +200,33 @@ test("API functional, security, and response-time smoke checks", async (t) => {
         assert.equal("password" in body, false);
     });
 
+    await t.test("account read responses include delivery_address", async (t) => {
+        const account = {
+            _id: userId,
+            name: "Test User",
+            email: "test@example.com",
+            phone: "555-0100",
+            delivery_address: "10 Herbal Lane",
+            role: "user"
+        };
+        const restoreFindById = replace(User, "findById", id => ({
+            select: async () => {
+                assert.equal(id, userId);
+                return account;
+            }
+        }));
+        t.after(restoreFindById);
+
+        const headers = { Authorization: `Bearer ${tokenFor(userId)}` };
+        const me = await fetch(`${baseUrl}/api/auth/me`, { headers });
+        const byId = await fetch(`${baseUrl}/api/auth/getuser?id=${userId}`, { headers });
+
+        assert.equal(me.status, 200);
+        assert.equal((await me.json()).user.delivery_address, account.delivery_address);
+        assert.equal(byId.status, 200);
+        assert.equal((await byId.json()).user.delivery_address, account.delivery_address);
+    });
+
     await t.test("account deletion requires authentication", async () => {
         const response = await fetch(`${baseUrl}/api/auth/${userId}`, {
             method: "DELETE"
