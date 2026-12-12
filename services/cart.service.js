@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import Product from "../models/product.models.js";
+import Product from "../models/product.model.js";
 import CustomProduct from "../models/customProducts.model.js";
 
 export class CartServiceError extends Error {

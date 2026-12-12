@@ -1,31 +1,66 @@
 import express from "express";
-import { getUserById, getUserByEmail, createUser, updateUser, deleteUser, authenticateUser } from "../services/user.service.js";
+import {
+    getUserById,
+    getUserByEmail,
+    createUser,
+    updateUser,
+    deleteUser,
+    authenticateUser
+} from "../services/user.service.js";
 import { requireAuth, signToken } from "../middleware/auth.middleware.js";
 
 const UserRouter = express.Router();
+const PROFILE_FIELDS = ["name", "email", "phone", "delivery_address"];
 
+const publicUser = (user, includeRole = false) => ({
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    ...(user.phone !== undefined ? { phone: user.phone } : {}),
+    ...(includeRole ? { role: user.role } : {})
+});
+
+const publicUserDocument = user => ({
+    _id: user._id,
+    name: user.name,
+    role: user.role,
+    email: user.email,
+    phone: user.phone,
+    delivery_address: user.delivery_address
+});
+
+const canManageUser = (req, res, userId) => {
+    if (req.user.role === "admin" || req.user.id === userId) return true;
+    res.status(403).json({ message: "You can only manage your own account" });
+    return false;
+};
+
+const sendError = (res, error) => {
+    const statusCode = error.statusCode
+        ?? (error.name === "CastError" || error.name === "ValidationError" ? 400 : 500);
+    if (statusCode >= 500) console.error(error);
+    res.status(statusCode).json({
+        message: statusCode >= 500 ? "Internal server error" : error.message
+    });
+};
 
 UserRouter.get("/getuser", requireAuth, async (req, res) => {
     try {
         const userId = req.query.id;
         const email = req.query.email;
-        let user;
-        if (userId) {
-            user = await getUserById(userId);
-        } else if (email) {
-            user = await getUserByEmail(email);
+        if (!userId && !email) {
+            return res.status(400).json({ message: "Provide an id or email query parameter" });
         }
-        if (user && req.user.role !== "admin" && user._id.toString() !== req.user.id) {
-            return res.status(403).json({ message: "You can only view your own account" });
-        }
-        res.json({ user:  {
-            id: user._id,
-            name: user.name,
-            email: user.email,
-            phone: user.phone
-         } });
+        if (userId && !canManageUser(req, res, userId)) return;
+
+        const user = userId
+            ? await getUserById(userId)
+            : await getUserByEmail(email);
+        if (!user) return res.status(404).json({ message: "User not found" });
+        if (!canManageUser(req, res, user._id.toString())) return;
+        res.json({ user: publicUser(user) });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        sendError(res, error);
     }
 });
 
@@ -33,59 +68,69 @@ UserRouter.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
         const user = await authenticateUser({ email, password });
-        res.json({ user: {
-            id: user._id,
-            name: user.name,
-            role: user.role
-        }, token: signToken(user) });
+        res.json({
+            user: {
+                id: user._id,
+                name: user.name,
+                role: user.role
+            },
+            token: signToken(user)
+        });
     } catch (error) {
-        res.status(error.statusCode ?? 500).json({ message: error.message });
-        console.error("Error logging in user:", error);     
+        sendError(res, error);
     }
 });
 
 UserRouter.get("/me", requireAuth, async (req, res) => {
     try {
         const user = await getUserById(req.user.id);
-        res.json({ user: {
-            id: user._id,
-            name: user.name,
-            email: user.email,
-            role: user.role
-        } });
+        if (!user) return res.status(404).json({ message: "User not found" });
+        res.json({ user: publicUser(user, true) });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        sendError(res, error);
     }
 });
 
 UserRouter.post("/signup", async (req, res) => {
     try {
-        const user = await createUser(req.body);
-        res.status(201).json(user);
-        console.log("User created:", user.name); 
+        const { name, email, password, phone, delivery_address } = req.body;
+        const user = await createUser({ name, email, password, phone, delivery_address });
+        res.status(201).json(publicUserDocument(user));
     } catch (error) {
-        res.status(500).json({ message: error.message });
-        console.log("Error creating user:", error);         
+        sendError(res, error);
     }
 });
 
-UserRouter.put("/update/:id", async (req, res) => {
+UserRouter.put("/update/:id", requireAuth, async (req, res) => {
     try {
         const userId = req.params.id;
+        if (!canManageUser(req, res, userId)) return;
+
+        const fields = Object.keys(req.body);
+        if (fields.length === 0 || fields.some(field => !PROFILE_FIELDS.includes(field))) {
+            return res.status(400).json({
+                message: `Only these profile fields can be updated: ${PROFILE_FIELDS.join(", ")}`
+            });
+        }
+
         const user = await updateUser(userId, req.body);
-        res.json(user);
+        if (!user) return res.status(404).json({ message: "User not found" });
+        res.json(publicUserDocument(user));
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        sendError(res, error);
     }
 });
 
-UserRouter.delete("/:id", async (req, res) => {
+UserRouter.delete("/:id", requireAuth, async (req, res) => {
     try {
         const userId = req.params.id;
-        const result = await deleteUser(userId);
-        res.json(result);
+        if (!canManageUser(req, res, userId)) return;
+
+        const user = await deleteUser(userId);
+        if (!user) return res.status(404).json({ message: "User not found" });
+        res.json({ message: "User deleted" });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        sendError(res, error);
     }
 });
 

@@ -1,7 +1,17 @@
 import express from "express";
-import { getAllProducts, getProductTypes } from "../services/product.service.js";
+import { getAllProducts, getProductTypes, getProductStock, updateProductStock } from "../services/product.service.js";
+import { requireAuth, isAdmin } from "../middleware/auth.middleware.js";
 
 const productRouter = express.Router();
+
+const sendError = (res, error) => {
+    const statusCode = error.statusCode
+        ?? (error.name === "CastError" || error.name === "ValidationError" ? 400 : 500);
+    if (statusCode >= 500) console.error(error);
+    res.status(statusCode).json({
+        error: statusCode >= 500 ? "Internal server error" : error.message
+    });
+};
 
 // list of all products
 productRouter.get("/", async (req, res) => {
@@ -9,7 +19,7 @@ productRouter.get("/", async (req, res) => {
         const products = await getAllProducts();
         res.send(products);
     } catch (error) {
-        res.status(500).send({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -19,7 +29,7 @@ productRouter.get("/types", async (req, res) => {
         const types = await getProductTypes();
         res.send(types);
     } catch (error) {
-        res.status(500).send({ error: error.message });
+        sendError(res, error);
     }
 });
 
@@ -28,7 +38,23 @@ productRouter.get("/builder-steps", async (req, res) => {
         const { BUILDER_STEPS } = await import("../services/product.service.js");
         res.send(BUILDER_STEPS);
     } catch (error) {
-        res.status(500).send({ error: error.message });
+        sendError(res, error);
+    }
+});
+
+productRouter.get("/admin/stock", requireAuth, isAdmin, async (req, res) => {
+    try {
+        res.json(await getProductStock());
+    } catch (error) {
+        sendError(res, error);
+    }
+});
+
+productRouter.put("/admin/:productId/stock", requireAuth, isAdmin, async (req, res) => {
+    try {
+        res.json(await updateProductStock(req.params.productId, req.body.stock));
+    } catch (error) {
+        sendError(res, error);
     }
 });
 

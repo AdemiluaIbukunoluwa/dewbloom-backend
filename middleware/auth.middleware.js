@@ -4,10 +4,10 @@ import jwt from "jsonwebtoken";
 export const signToken = (user) =>
     jwt.sign({ id: user._id.toString(), role: user.role }, process.env.AUTH_SECRET, { expiresIn: "1h" });
 
-// Rejects the request unless it carries a valid "Authorization: Bearer <token>" header.
+// Rejects the request without a valid "Authorization: Bearer <token>" header.
 export const requireAuth = (req, res, next) => {
-    const token = req.headers.authorization?.split(" ")[1];
-    if (!token) {
+    const [scheme, token, ...extra] = (req.headers.authorization ?? "").trim().split(/\s+/);
+    if (scheme !== "Bearer" || !token || extra.length > 0) {
         return res.status(401).json({ message: "Please log in" });
     }
     try {
@@ -18,7 +18,6 @@ export const requireAuth = (req, res, next) => {
     }
 };
 
-// Must be used after requireAuth.
 export const isAdmin = (req, res, next) => {
     if (req.user?.role !== "admin") {
         return res.status(403).json({ message: "Admins only" });

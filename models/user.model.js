@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import { encrypt, decrypt, hashPassword, verifyPassword } from "../utils/encrypt.js";
 
-// Empty strings are skipped so the "required" validators still reject them.
 const encryptField = (value) => (value === "" ? value : encrypt(value));
 
 const decryptField = (value) => {
@@ -62,7 +61,6 @@ const UserDataSchema = new mongoose.Schema({
         get: decryptField
     },
     cart: {
-        // a list of cart items
         type: [cartItemSchema],
     }        
 },     {

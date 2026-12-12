@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import User from "../models/user.model.js";
-import Product from "../models/product.models.js";
-import Order from "../models/orders.models.js";
+import Product from "../models/product.model.js";
+import Order from "../models/orders.model.js";
 
 class CheckoutError extends Error {
     constructor(message, statusCode) {
@@ -67,7 +67,7 @@ export const createCheckoutSession = async (userId) => {
 };
 
 // Once Stripe says the session is paid: create the order, reduce stock (Products only), clear the cart.
-// Safe to call repeatedly: an order is only created once per Stripe session.
+// an order is only created once per Stripe session.
 export const getSessionStatus = async (userId, sessionId) => {
     const session = await getStripe().checkout.sessions.retrieve(sessionId);
     if (session.metadata?.userId !== userId) throw new CheckoutError("Session not found", 404);
@@ -79,14 +79,35 @@ export const getSessionStatus = async (userId, sessionId) => {
     let order = await Order.findOne({ stripeSessionId: sessionId });
     if (!order) {
         const items = await buildCartSnapshot(userId);
-        order = await Order.create({
-            user: userId,
-            items,
-            total: items.reduce((sum, i) => sum + i.price * i.quantity, 0),
-            stripeSessionId: sessionId
-        });
-        for (const i of items.filter(i => i.itemType === "Product")) {
-            await Product.updateOne({ _id: i.item }, { $inc: { stock: -i.quantity } });
+        const decremented = [];
+
+        try {
+            for (const i of items.filter(i => i.itemType === "Product")) {
+                const result = await Product.updateOne(
+                    { _id: i.item, stock: { $gte: i.quantity } },
+                    { $inc: { stock: -i.quantity } }
+                );
+                if (result.modifiedCount !== 1) {
+                    throw new CheckoutError(`Not enough stock for ${i.name}`, 409);
+                }
+                decremented.push(i);
+            }
+
+            order = await Order.create({
+                user: userId,
+                items,
+                total: items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+                stripeSessionId: sessionId
+            });
+        } catch (error) {
+            for (const i of decremented) {
+                await Product.updateOne({ _id: i.item }, { $inc: { stock: i.quantity } });
+            }
+            if (error?.code === 11000) {
+                order = await Order.findOne({ stripeSessionId: sessionId });
+            } else {
+                throw error;
+            }
         }
         await User.updateOne({ _id: userId }, { $set: { cart: [] } });
     }

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// Snapshot of a cart item at checkout, so past orders don't change if prices or names change later.
+// Snapshot of a cart item at checkout, so that past orders dont change if prices or names change later.
 const orderItemSchema = new mongoose.Schema({
     itemType: {
         type: String,
@@ -13,9 +13,9 @@ const orderItemSchema = new mongoose.Schema({
         required: true
     },
     name: { type: String, required: true },
-    price: { type: Number, required: true, min: 0 }, // final price per unit
-    size: { type: String },                          // CustomProduct only
-    ingredients: [{ type: String }],                 // ingredient names
+    price: { type: Number, required: true, min: 0 }, 
+    size: { type: String },                          
+    ingredients: [{ type: String }],            
     quantity: { type: Number, required: true, min: 1 }
 }, { _id: false });
 

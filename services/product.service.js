@@ -1,12 +1,15 @@
-import Product from '../models/product.models.js'
+import Product from '../models/product.model.js'
+
+export class ProductServiceError extends Error {
+    constructor(message, statusCode) {
+        super(message);
+        this.name = "ProductServiceError";
+        this.statusCode = statusCode;
+    }
+}
 
 export async function getAllProducts() {
-    try {
-        return await Product.find()
-    } catch (error) {
-        console.error(error)
-    }
-    
+    return Product.find();
 }
 export const BUILDER_STEPS = {
   moisturiser: [
@@ -28,5 +31,25 @@ export const BUILDER_STEPS = {
 export async function getProductTypes() {
     const PRODUCT_TYPES = await Product.distinct('type')
     return PRODUCT_TYPES
+}
+
+export async function getProductStock() {
+    return await Product.find({}, "_id name stock").sort({ name: 1 });
+}
+
+export async function updateProductStock(productId, stock) {
+    if (!Number.isInteger(stock) || stock < 0) {
+        throw new ProductServiceError("Stock must be a whole number greater than or equal to 0", 400);
+    }
+
+    const product = await Product.findByIdAndUpdate(
+        productId,
+        { $set: { stock } },
+        { new: true, runValidators: true, projection: "_id name stock" }
+    );
+    if (!product) {
+        throw new ProductServiceError("Product not found", 404);
+    }
+    return product;
 }
 
