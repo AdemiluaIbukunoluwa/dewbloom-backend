@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
+import mongoose from "mongoose";
 import app from "../app.js";
 import Ingredient from "../models/ingredients.model.js";
 import Order from "../models/orders.model.js";
@@ -11,6 +12,12 @@ import { signToken } from "../middleware/auth.middleware.js";
 
 process.env.AUTH_SECRET = "test-only-auth-secret";
 process.env.SECRET_KEY = "test-only-encryption-secret";
+process.env.MONGODB_URI = "mongodb://test.invalid/test";
+const originalConnect = mongoose.connect;
+mongoose.connect = async () => mongoose;
+test.after(() => {
+    mongoose.connect = originalConnect;
+});
 
 const userId = "507f1f77bcf86cd799439011";
 const otherUserId = "507f1f77bcf86cd799439012";

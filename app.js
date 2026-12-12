@@ -8,6 +8,7 @@ import CartRouter from "./routes/cart.routes.js";
 import CheckoutRouter from "./routes/checkout.routes.js";
 import orderRouter from "./routes/order.routes.js";
 import { requireAuth } from "./middleware/auth.middleware.js";
+import { requireDatabase } from "./middleware/database.middleware.js";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.get("/api/health/auth", requireAuth, (req, res) => {
     res.json({ status: "ok" });
 });
 
+app.use("/api", requireDatabase);
 app.use("/api/products", productRouter);
 app.use("/api/ingredients", ingredientRouter);
 app.use("/api/custom", customProductRouter);
