@@ -14,7 +14,7 @@ class CheckoutError extends Error {
 let stripe;
 const getStripe = () => (stripe ??= new Stripe(process.env.STRIPE_SECRET_KEY));
 
-const frontendUrl = () => process.env.FRONTEND_URL || "http://localhost:5173";
+const frontendUrl = () => process.env.FRONTEND_URL;
 
 
 const buildCartSnapshot = async (userId) => {
